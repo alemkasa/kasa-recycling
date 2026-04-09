@@ -11,6 +11,13 @@
   <meta property="og:description" content="מחזרים ומרוויחים. מכונות החזרה חכמות עם ארנק דיגיטלי.">
   <meta property="og:type" content="website">
   
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#16803c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KASA">
+  
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +64,8 @@
       <a href="#rvm">המכונה</a>
       <a href="#gallery">גלריה</a>
       <a href="#download">הורדה</a>
+      <a href="#blog">בלוג</a>
+      <a href="#investors">משקיעים</a>
       <a href="#faq">שאלות נפוצות</a>
       <a href="#didyouknow">הידעת?</a>
       <a href="#contact">צור קשר</a>
@@ -88,6 +97,8 @@
   <a href="#rvm" onclick="closeMobileNav()">המכונה</a>
   <a href="#gallery" onclick="closeMobileNav()">גלריה</a>
   <a href="#download" onclick="closeMobileNav()">הורדה</a>
+  <a href="#blog" onclick="closeMobileNav()">בלוג</a>
+  <a href="#investors" onclick="closeMobileNav()">משקיעים</a>
   <a href="#faq" onclick="closeMobileNav()">שאלות נפוצות</a>
   <a href="#didyouknow" onclick="closeMobileNav()">הידעת?</a>
   <a href="#contact" onclick="closeMobileNav()">צור קשר</a>
@@ -593,6 +604,179 @@
   </div>
 </section>
 
+<!-- SECTION DIVIDER -->
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- BLOG / NEWS -->
+<section class="blog-section section" id="blog">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-12);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="newspaper" style="width:16px;height:16px"></i>
+        בלוג וחדשות
+      </div>
+      <h2 class="section-title" style="text-align:center">עדכונים מעולם המחזור</h2>
+      <p class="section-desc" style="text-align:center; margin-inline:auto;">חדשות, טיפים ועדכונים מ-KASA ומעולם הכלכלה המעגלית</p>
+    </div>
+    
+    <div class="blog-grid">
+      <article class="blog-card fade-in">
+        <div class="blog-card-image blog-gradient-1">
+          <i data-lucide="scale" class="blog-card-icon"></i>
+        </div>
+        <div class="blog-card-body">
+          <time class="blog-date" datetime="2026-03-15">15 מרץ 2026</time>
+          <h3 class="blog-title">חוק הפיקדון 2026: מה השתנה ומה צפוי?</h3>
+          <p class="blog-excerpt">סקירה מקיפה של השינויים האחרונים בחוק הפיקדון, העלאת יעדי האיסוף ל-90% והשפעתם על הצרכנים והעסקים בישראל.</p>
+          <a href="#" class="blog-read-more">קראו עוד <i data-lucide="arrow-left" style="width:14px;height:14px"></i></a>
+        </div>
+      </article>
+      
+      <article class="blog-card fade-in">
+        <div class="blog-card-image blog-gradient-2">
+          <i data-lucide="lightbulb" class="blog-card-icon"></i>
+        </div>
+        <div class="blog-card-body">
+          <time class="blog-date" datetime="2026-02-28">28 פברואר 2026</time>
+          <h3 class="blog-title">5 טיפים ירוקים שחוסכים כסף</h3>
+          <p class="blog-excerpt">איך להפוך הרגלי מחזור לחיסכון אמיתי? חמישה טיפים פרקטיים שיעזרו לכם להרוויח יותר מכל בקבוק ולשמור על הסביבה.</p>
+          <a href="#" class="blog-read-more">קראו עוד <i data-lucide="arrow-left" style="width:14px;height:14px"></i></a>
+        </div>
+      </article>
+      
+      <article class="blog-card fade-in">
+        <div class="blog-card-image blog-gradient-3">
+          <i data-lucide="map-pin" class="blog-card-icon"></i>
+        </div>
+        <div class="blog-card-body">
+          <time class="blog-date" datetime="2026-01-10">10 ינואר 2026</time>
+          <h3 class="blog-title">KASA מתרחבת: 8 מכונות חדשות ברחבי הארץ</h3>
+          <p class="blog-excerpt">אנחנו שמחים לבשר על הצבת 8 מכונות חדשות בירושלים, חיפה ובאר שבע. בקרוב גם בקריות, אשדוד ונתניה.</p>
+          <a href="#" class="blog-read-more">קראו עוד <i data-lucide="arrow-left" style="width:14px;height:14px"></i></a>
+        </div>
+      </article>
+    </div>
+    
+    <div style="text-align:center; margin-top: var(--space-10);">
+      <a href="#" class="btn btn-outline" style="color: var(--color-text); border-color: var(--color-border);">
+        <i data-lucide="grid-3x3"></i>
+        כל הכתבות
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION DIVIDER -->
+<div class="section-divider" aria-hidden="true"></div>
+
+<!-- INVESTORS -->
+<section class="investors-section section" id="investors">
+  <div class="container">
+    <!-- Hero Intro -->
+    <div class="investors-hero fade-in">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="trending-up" style="width:16px;height:16px"></i>
+        למשקיעים
+      </div>
+      <h2 class="investors-headline">השקיעו בעתיד הירוק</h2>
+      <p class="investors-subtitle">KASA משלבת טכנולוגיה מתקדמת, רגולציה תומכת ושוק צומח — ההזדמנות שלכם להיות חלק ממהפכת הכלכלה המעגלית בישראל.</p>
+    </div>
+    
+    <!-- Market Stats Cards -->
+    <div class="investors-stats-grid fade-in">
+      <div class="investor-stat-card">
+        <div class="investor-stat-icon">
+          <i data-lucide="globe"></i>
+        </div>
+        <div class="investor-stat-value">$1.91B</div>
+        <div class="investor-stat-label">שוק ה-RVM הגלובלי ב-2026</div>
+        <div class="investor-stat-growth">צפי: $4.81B עד 2034 — צמיחה של 10.83% בשנה</div>
+        <cite class="investor-stat-source"><a href="https://www.businessresearchinsights.com/market-reports/reverse-vending-machine-market-100092" target="_blank" rel="noopener">Business Research Insights</a></cite>
+      </div>
+      
+      <div class="investor-stat-card">
+        <div class="investor-stat-icon">
+          <i data-lucide="recycle"></i>
+        </div>
+        <div class="investor-stat-value">$578B</div>
+        <div class="investor-stat-label">שוק הכלכלה המעגלית ב-2026</div>
+        <div class="investor-stat-growth">צפי: $888B עד 2030 — צמיחה של 11.3% בשנה</div>
+        <cite class="investor-stat-source"><a href="https://www.researchandmarkets.com/reports/5765965/circular-economy-market" target="_blank" rel="noopener">Research and Markets</a></cite>
+      </div>
+      
+      <div class="investor-stat-card">
+        <div class="investor-stat-icon">
+          <i data-lucide="package"></i>
+        </div>
+        <div class="investor-stat-value">2.35 מיליארד</div>
+        <div class="investor-stat-label">מכלי משקה נמכרים בשנה בישראל</div>
+        <div class="investor-stat-growth">רק ~69% מוחזרים — פער עצום = הזדמנות עצומה</div>
+        <cite class="investor-stat-source"><a href="http://infospot.co.il/n/The_Deposit_Law2" target="_blank" rel="noopener">Infospot / המשרד להגנ"ס</a></cite>
+      </div>
+      
+      <div class="investor-stat-card">
+        <div class="investor-stat-icon">
+          <i data-lucide="target"></i>
+        </div>
+        <div class="investor-stat-value">90%</div>
+        <div class="investor-stat-label">יעד איסוף מכלים עד 2029</div>
+        <div class="investor-stat-growth">בהתאם לתקני האיחוד האירופי — רגולציה תומכת</div>
+        <cite class="investor-stat-source"><a href="http://infospot.co.il/n/The_Deposit_Law2" target="_blank" rel="noopener">Infospot</a></cite>
+      </div>
+    </div>
+    
+    <!-- Why KASA -->
+    <div class="investors-why fade-in">
+      <h3 class="investors-why-title">למה KASA?</h3>
+      <div class="investors-why-grid">
+        <div class="investors-why-card">
+          <div class="investors-why-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h4>רגולציה תומכת</h4>
+          <p>ישראל מיישמת תקני EU עם יעד 90% איסוף עד 2029. <a href="https://www.forbes.com/sites/toddwoody/" target="_blank" rel="noopener">מנכ"ל TOMRA מכנה 2026 "שנה מכרעת" להרחבת המעגליות</a>. מערכות פיקדון תופסות עד 90% מהמכלים כשהן מתוכננות היטב.</p>
+        </div>
+        <div class="investors-why-card">
+          <div class="investors-why-icon">
+            <i data-lucide="cpu"></i>
+          </div>
+          <h4>יתרון טכנולוגי</h4>
+          <p>שילוב ייחודי של RVM חכמות, אפליקציה עם ארנק דיגיטלי ו-IoT — חוויית משתמש שלא קיימת היום בשוק הישראלי. זיהוי 99.5%, קישוריות מלאה וניהול מרחוק.</p>
+        </div>
+        <div class="investors-why-card">
+          <div class="investors-why-icon">
+            <i data-lucide="leaf"></i>
+          </div>
+          <h4>התאמה ל-ESG</h4>
+          <p>השקעה עם השפעה סביבתית מדידה. <a href="https://startupnationcentral.org/" target="_blank" rel="noopener">350+ סטארטאפי קלינטק ישראליים, הסקטור גייס $400M+ בשנה האחרונה</a>. KASA ממוקמת בלב המגמה הגלובלית.</p>
+        </div>
+        <div class="investors-why-card">
+          <div class="investors-why-icon">
+            <i data-lucide="trending-up"></i>
+          </div>
+          <h4>מודל סקיילבילי</h4>
+          <p>פריסה מודולרית — כל מכונה היא יחידת רווח עצמאית. מודל הכנסות מגוון: עמלות פיקדון, פרסום במסכי מגע, דאטה אנליטיקס ושותפויות מותגים.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTA -->
+    <div class="investors-cta fade-in">
+      <a href="#" class="btn btn-primary btn-lg">
+        <i data-lucide="download"></i>
+        הורידו את מצגת המשקיעים
+      </a>
+      <a href="#contact" class="btn btn-outline btn-lg" style="color: var(--color-text); border-color: var(--color-border);">
+        <i data-lucide="mail"></i>
+        צרו קשר
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION DIVIDER -->
+<div class="section-divider" aria-hidden="true"></div>
+
 <!-- MAP SECTION -->
 <section class="map-section section" id="map-section">
   <div class="container">
@@ -869,6 +1053,22 @@
         <input type="checkbox" id="readingGuide" onchange="toggleReadingGuide(this.checked)">
         <span class="toggle-slider"></span>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- PWA Install Banner -->
+<div class="pwa-install-banner" id="pwaInstallBanner" dir="rtl" style="display:none;">
+  <div class="pwa-install-inner">
+    <div class="pwa-install-text">
+      <i data-lucide="smartphone" style="width:20px;height:20px;flex-shrink:0"></i>
+      <span>התקינו את KASA כאפליקציה על המכשיר</span>
+    </div>
+    <div class="pwa-install-actions">
+      <button class="btn btn-primary btn-sm" id="pwaInstallBtn">התקנה</button>
+      <button class="pwa-dismiss" id="pwaDismissBtn" aria-label="סגירה">
+        <i data-lucide="x" style="width:16px;height:16px"></i>
+      </button>
     </div>
   </div>
 </div>

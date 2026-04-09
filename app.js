@@ -8,7 +8,65 @@ document.addEventListener('DOMContentLoaded', () => {
   initMap();
   initCounters();
   initScrollHeader();
+  initPWA();
 });
+
+// ========== PWA ==========
+let deferredPrompt = null;
+
+function initPWA() {
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('SW registered:', reg.scope))
+      .catch(err => console.log('SW registration failed:', err));
+  }
+
+  // Listen for beforeinstallprompt
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showPWABanner();
+  });
+
+  // Install button
+  const installBtn = document.getElementById('pwaInstallBtn');
+  if (installBtn) {
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      console.log('PWA install outcome:', outcome);
+      deferredPrompt = null;
+      hidePWABanner();
+    });
+  }
+
+  // Dismiss button
+  const dismissBtn = document.getElementById('pwaDismissBtn');
+  if (dismissBtn) {
+    dismissBtn.addEventListener('click', hidePWABanner);
+  }
+
+  // Hide if already installed
+  window.addEventListener('appinstalled', () => {
+    hidePWABanner();
+    deferredPrompt = null;
+  });
+}
+
+function showPWABanner() {
+  const banner = document.getElementById('pwaInstallBanner');
+  if (banner) {
+    banner.style.display = 'block';
+    lucide.createIcons();
+  }
+}
+
+function hidePWABanner() {
+  const banner = document.getElementById('pwaInstallBanner');
+  if (banner) banner.style.display = 'none';
+}
 
 // ========== THEME TOGGLE ==========
 function initThemeToggle() {
