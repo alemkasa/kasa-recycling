@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KASA – מיזם מחזור חכם | מחזרים ומרוויחים</title>
+  <meta name="description" content="KASA - מיזם חדשני למחזור בקבוקים באמצעות מכונות חכמות עם החזר כספי ישיר לארנק דיגיטלי. הורידו את האפליקציה והתחילו להרוויח.">
+  
+  <!-- OG Tags -->
+  <meta property="og:title" content="KASA – מיזם מחזור חכם">
+  <meta property="og:description" content="מחזרים ומרוויחים. מכונות החזרה חכמות עם ארנק דיגיטלי.">
+  <meta property="og:type" content="website">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700,800&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+  <!-- MapLibre -->
+  <link href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet">
+  <script src="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Skip Link -->
+<a href="#main" class="skip-link">דלג לתוכן הראשי</a>
+
+<!-- Reading Guide Line (accessibility) -->
+<div class="reading-line" id="readingLine"></div>
+
+<!-- ========== HEADER ========== -->
+<header class="header" role="banner">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="KASA - דף הבית">
+      <!-- KASA Logo SVG -->
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M13 26 L13 14 L20 20 L13 26Z" fill="currentColor"/>
+        <path d="M20 20 C20 20, 26 14, 28 18 C30 22, 24 28, 20 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <circle cx="20" cy="12" r="2" fill="currentColor"/>
+      </svg>
+      KASA
+    </a>
+    
+    <nav class="nav-desktop" aria-label="ניווט ראשי">
+      <a href="#about">אודות</a>
+      <a href="#how">איך זה עובד</a>
+      <a href="#features">האפליקציה</a>
+      <a href="#rvm">המכונה</a>
+      <a href="#download">הורדה</a>
+      <a href="#faq">שאלות נפוצות</a>
+      <a href="#contact">צור קשר</a>
+    </nav>
+    
+    <div class="header-actions">
+      <button class="a11y-toggle" data-a11y-toggle aria-label="הגדרות נגישות">
+        <i data-lucide="accessibility"></i>
+      </button>
+      <button class="theme-toggle" data-theme-toggle aria-label="מעבר למצב כהה">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button class="burger" aria-label="תפריט ניווט" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation -->
+<nav class="mobile-nav" id="mobileNav" role="navigation" aria-label="תפריט נייד">
+  <a href="#about" onclick="closeMobileNav()">אודות</a>
+  <a href="#how" onclick="closeMobileNav()">איך זה עובד</a>
+  <a href="#features" onclick="closeMobileNav()">האפליקציה</a>
+  <a href="#rvm" onclick="closeMobileNav()">המכונה</a>
+  <a href="#download" onclick="closeMobileNav()">הורדה</a>
+  <a href="#faq" onclick="closeMobileNav()">שאלות נפוצות</a>
+  <a href="#contact" onclick="closeMobileNav()">צור קשר</a>
+  <a href="#map-section" onclick="closeMobileNav()">מפת מכונות</a>
+</nav>
+
+<!-- ========== MAIN CONTENT ========== -->
+<div id="main-content">
+
+<!-- HERO -->
+<section class="hero" id="main" role="main">
+  <div class="hero-bg-shapes" aria-hidden="true">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+  
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <i data-lucide="leaf" style="width:14px;height:14px"></i>
+        מיזם טכנולוגיה ירוקה 2026
+      </div>
+      <h1>מחזרים. מרוויחים.<br><span>עם KASA.</span></h1>
+      <p class="hero-desc">
+        מיזם חדשני למחזור בקבוקים באמצעות מכונות החזרה חכמות (RVM) שמקנות החזר כספי ישירות לארנק דיגיטלי. חוויה נוחה, משתלמת ומשמעותית לסביבה.
+      </p>
+      <div class="hero-ctas">
+        <a href="#download" class="btn btn-primary">
+          <i data-lucide="download"></i>
+          הורדת האפליקציה
+        </a>
+        <a href="#how" class="btn btn-outline">
+          <i data-lucide="play-circle"></i>
+          איך זה עובד?
+        </a>
+      </div>
+    </div>
+    
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-phone">
+        <div class="hero-phone-notch"></div>
+        <div class="hero-phone-screen">
+          <p class="phone-greeting">שלום, ישראל 👋</p>
+          <p class="phone-balance-label">היתרה שלך</p>
+          <p class="phone-balance">₪ 127.50</p>
+          <div class="phone-stats">
+            <div class="phone-stat">
+              <div class="phone-stat-num">248</div>
+              <div class="phone-stat-label">בקבוקים</div>
+            </div>
+            <div class="phone-stat">
+              <div class="phone-stat-num">12.4</div>
+              <div class="phone-stat-label">ק"ג CO₂ נחסך</div>
+            </div>
+          </div>
+          <div class="phone-action-grid">
+            <div class="phone-action">
+              <i data-lucide="scan-barcode"></i>
+              סריקה
+            </div>
+            <div class="phone-action">
+              <i data-lucide="wallet"></i>
+              ארנק
+            </div>
+            <div class="phone-action">
+              <i data-lucide="map-pin"></i>
+              מכונות
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-float hero-float-1 float-green">
+        <i data-lucide="recycle"></i>
+        <span>+5 בקבוקים היום</span>
+      </div>
+      <div class="hero-float hero-float-2 float-teal">
+        <i data-lucide="wallet"></i>
+        <span>₪2.50 התקבלו</span>
+      </div>
+      <div class="hero-float hero-float-3 float-amber">
+        <i data-lucide="trophy"></i>
+        <span>דירוג #12 בשכונה</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar" aria-label="נתונים מרכזיים">
+  <div class="stats-grid">
+    <div class="stat-item fade-in">
+      <div class="stat-number" data-count="15000">0</div>
+      <div class="stat-label">בקבוקים שמוחזרו</div>
+    </div>
+    <div class="stat-item fade-in">
+      <div class="stat-number" data-count="320">0</div>
+      <div class="stat-label">משתמשים פעילים</div>
+    </div>
+    <div class="stat-item fade-in">
+      <div class="stat-number" data-count="12">0</div>
+      <div class="stat-label">מכונות פעילות</div>
+    </div>
+    <div class="stat-item fade-in">
+      <div class="stat-number" data-count="750">0</div>
+      <div class="stat-label">ק"ג CO₂ נחסכו</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / VISION -->
+<section class="about-section section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-wrap fade-in">
+        <img src="https://www.recyclever.com/web/image/306837-6858946b/RECYCLEVER%20-%20RVM5%201000%20%281%29.jpg" alt="מכונת מחזור בקבוקים חכמה של KASA" loading="lazy" width="600" height="450">
+      </div>
+      <div class="fade-in">
+        <div class="section-label">
+          <i data-lucide="target" style="width:16px;height:16px"></i>
+          החזון שלנו
+        </div>
+        <h2 class="section-title">הופכים מחזור לחוויה חכמה ומשתלמת</h2>
+        <p class="section-desc">
+          KASA נולד מתוך הרצון להנגיש את המחזור לכל אדם. אנחנו מציבים מכונות החזרה חכמות במקומות יום-יומיים — בנייני מגורים, קמפוסים, מקומות עבודה ומרכזי קניות — ומחברים אותן לאפליקציה שמתגמלת כל בקבוק שמוחזר.
+        </p>
+        <div class="vision-cards">
+          <div class="vision-card">
+            <div class="vision-card-icon">
+              <i data-lucide="map-pin"></i>
+            </div>
+            <div>
+              <h3>נגישות המחזור</h3>
+              <p>הצבת מכונות במקומות יום-יומיים: בנייני מגורים, קמפוסים, מקומות עבודה, מרכזי קניות</p>
+            </div>
+          </div>
+          <div class="vision-card">
+            <div class="vision-card-icon">
+              <i data-lucide="cpu"></i>
+            </div>
+            <div>
+              <h3>שילוב טכנולוגי</h3>
+              <p>חיבור חכם בין מכונה לאפליקציה לניהול תהליך מחזור, תגמולים ומעקב אישי</p>
+            </div>
+          </div>
+          <div class="vision-card">
+            <div class="vision-card-icon">
+              <i data-lucide="gift"></i>
+            </div>
+            <div>
+              <h3>תמרוץ משתמשים</h3>
+              <p>החזרים כספיים, נקודות, קופונים והטבות שיתמרצו את הציבור להחזיר יותר בקבוקים</p>
+            </div>
+          </div>
+          <div class="vision-card">
+            <div class="vision-card-icon">
+              <i data-lucide="leaf"></i>
+            </div>
+            <div>
+              <h3>השפעה סביבתית</h3>
+              <p>כל בקבוק שמוחזר מפחית פליטות CO₂ ותורם לכלכלה מעגלית ולעתיד ירוק יותר</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section section" id="how">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-10);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="zap" style="width:16px;height:16px"></i>
+        איך זה עובד?
+      </div>
+      <h2 class="section-title" style="text-align:center">ארבעה צעדים למחזור חכם</h2>
+    </div>
+    
+    <div class="how-steps">
+      <div class="how-step fade-in">
+        <div class="how-step-num">1</div>
+        <i data-lucide="smartphone" class="how-step-icon"></i>
+        <h3>הורידו את האפליקציה</h3>
+        <p>הירשמו עם מייל, Apple ID או Google — תוך שניות</p>
+      </div>
+      <div class="how-step fade-in">
+        <div class="how-step-num">2</div>
+        <i data-lucide="scan-barcode" class="how-step-icon"></i>
+        <h3>סרקו את הבקבוק</h3>
+        <p>סריקת ברקוד לזיהוי הבקבוק לפני או בזמן ההחזרה</p>
+      </div>
+      <div class="how-step fade-in">
+        <div class="how-step-num">3</div>
+        <i data-lucide="box" class="how-step-icon"></i>
+        <h3>הכניסו למכונה</h3>
+        <p>הכניסו את הבקבוק למכונת KASA הקרובה אליכם</p>
+      </div>
+      <div class="how-step fade-in">
+        <div class="how-step-num">4</div>
+        <i data-lucide="banknote" class="how-step-icon"></i>
+        <h3>קבלו החזר כספי</h3>
+        <p>הכסף מגיע ישירות לארנק הדיגיטלי שלכם באפליקציה</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP FEATURES -->
+<section class="features-section section" id="features">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-10);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="smartphone" style="width:16px;height:16px"></i>
+        אפליקציית KASA
+      </div>
+      <h2 class="section-title" style="text-align:center">הכל בהישג יד</h2>
+      <p class="section-desc" style="text-align:center; margin-inline:auto;">האפליקציה מספקת חוויה חלקה מהרגע הראשון — מסריקה ועד משיכת כסף</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon green">
+          <i data-lucide="log-in"></i>
+        </div>
+        <h3>כניסה מהירה</h3>
+        <p>הרשמה עם מייל, Apple ID או Google. חוויית onboarding פשוטה שלוקחת שניות בודדות.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon teal">
+          <i data-lucide="scan-barcode"></i>
+        </div>
+        <h3>סריקת ברקודים</h3>
+        <p>זיהוי הבקבוק באמצעות סריקה — לפני ההחזרה או במעמד ההחזרה עצמה.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon amber">
+          <i data-lucide="wallet"></i>
+        </div>
+        <h3>ארנק דיגיטלי</h3>
+        <p>אחסון ההחזרים הכספיים, אפשרות למשיכה לחשבון בנק, לתשלום או לתרומה.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon blue">
+          <i data-lucide="bar-chart-3"></i>
+        </div>
+        <h3>היסטוריית מחזור</h3>
+        <p>שקיפות מלאה על התרומה הסביבתית שלכם — כמה בקבוקים, כמה CO₂ וכמה נצבר.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon rose">
+          <i data-lucide="bell-ring"></i>
+        </div>
+        <h3>התראות ומבצעים</h3>
+        <p>הודעות Push על מבצעים, בונוסים וכפל נקודות — כדי שתמיד תשתלם לכם.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon purple">
+          <i data-lucide="map-pin"></i>
+        </div>
+        <h3>איתור מכונות</h3>
+        <p>מפה אינטראקטיבית למציאת המכונה הקרובה אליכם בזמן אמת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RVM MACHINE -->
+<section class="rvm-section section" id="rvm">
+  <div class="container">
+    <div class="rvm-grid">
+      <div class="rvm-content fade-in">
+        <div class="section-label">
+          <i data-lucide="settings" style="width:16px;height:16px"></i>
+          מכונת KASA RVM
+        </div>
+        <h2 class="section-title">מכונת החזרה חכמה מהדור הבא</h2>
+        <p class="section-desc">
+          מכונות KASA מצוידות בטכנולוגיית זיהוי מתקדמת, מסך מגע אינטואיטיבי וחיבור IoT לניהול מרחוק. קומפקטיות, שקטות ומתאימות לכל סביבה.
+        </p>
+        <div class="rvm-specs">
+          <div class="rvm-spec">
+            <div class="rvm-spec-val">200+</div>
+            <div class="rvm-spec-label">בקבוקים לשעה</div>
+          </div>
+          <div class="rvm-spec">
+            <div class="rvm-spec-val">99.5%</div>
+            <div class="rvm-spec-label">דיוק זיהוי</div>
+          </div>
+          <div class="rvm-spec">
+            <div class="rvm-spec-val">4G/WiFi</div>
+            <div class="rvm-spec-label">קישוריות IoT</div>
+          </div>
+          <div class="rvm-spec">
+            <div class="rvm-spec-val">24/7</div>
+            <div class="rvm-spec-label">זמינות</div>
+          </div>
+        </div>
+      </div>
+      <div class="rvm-image-wrap fade-in">
+        <img src="https://wmmachinery.com/cdn/shop/products/RVMmachine-PlasticPETbottlerecyclingmachine_1445x.jpg?v=1645197834" alt="מכונת החזרת בקבוקים חכמה KASA RVM" loading="lazy" width="600" height="450">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section section" id="download">
+  <div class="container">
+    <div class="download-inner fade-in">
+      <div class="download-icon">
+        <i data-lucide="download"></i>
+      </div>
+      <h2 class="section-title" style="text-align:center">הורידו את אפליקציית KASA</h2>
+      <p class="section-desc" style="text-align:center; margin-inline:auto;">
+        התחילו למחזר ולהרוויח עוד היום. האפליקציה זמינה להורדה ישירה.
+      </p>
+      <div class="download-buttons">
+        <a href="./assets/kasa-app.apk" class="btn btn-primary" download>
+          <i data-lucide="download"></i>
+          הורדת APK ל-Android
+        </a>
+        <a href="#contact" class="btn btn-outline" style="color: var(--color-text); border-color: var(--color-border);">
+          <i data-lucide="apple"></i>
+          בקרוב ב-App Store
+        </a>
+      </div>
+      <p style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-4); text-align:center;">
+        * גרסת Android זמינה להורדה ישירה. גרסת iOS בפיתוח.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section section" id="faq">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-10);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="help-circle" style="width:16px;height:16px"></i>
+        שאלות נפוצות
+      </div>
+      <h2 class="section-title" style="text-align:center">יש שאלות? יש תשובות</h2>
+    </div>
+    
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>מהו KASA?</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a" role="region">
+          <p>KASA הוא מיזם חדשני למחזור בקבוקים באמצעות מכונות החזרה חכמות (RVM). המיזם משלב טכנולוגיה מתקדמת עם ארנק דיגיטלי כדי לתגמל אנשים על כל בקבוק שהם ממחזרים.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>איך מקבלים את הכסף?</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a" role="region">
+          <p>לאחר החזרת בקבוקים למכונה, ההחזר הכספי נכנס אוטומטית לארנק הדיגיטלי שלכם באפליקציה. משם תוכלו למשוך לחשבון בנק, לשלם בבתי עסק שותפים או לתרום לעמותה.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>אילו סוגי בקבוקים אפשר להחזיר?</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a" role="region">
+          <p>המכונות שלנו מקבלות בקבוקי PET (פלסטיק), פחיות אלומיניום ובקבוקי זכוכית. המערכת מזהה אוטומטית את סוג הבקבוק ומחשבת את ההחזר בהתאם.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>איפה אפשר למצוא מכונות KASA?</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a" role="region">
+          <p>מכונות KASA ממוקמות בבנייני מגורים, קמפוסים אקדמיים, מרכזי קניות ומקומות עבודה. ניתן לראות את כל המיקומים במפה האינטראקטיבית באפליקציה ובאתר שלנו.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>האם השימוש באפליקציה חינמי?</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a" role="region">
+          <p>כן! האפליקציה והשירות חינמיים לחלוטין. אתם רק מרוויחים — על כל בקבוק שתחזירו תקבלו החזר כספי ישירות לארנק הדיגיטלי שלכם.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>כמה כסף מקבלים על כל בקבוק?</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="faq-a" role="region">
+          <p>ההחזר הכספי משתנה בהתאם לסוג וגודל הבקבוק, בהתאם לחוק הפיקדון. בנוסף, לעיתים קרובות יש מבצעים ובונוסים מיוחדים שמגדילים את ההחזר.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section section" id="map-section">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-8);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="map" style="width:16px;height:16px"></i>
+        מפת מכונות
+      </div>
+      <h2 class="section-title" style="text-align:center">מצאו מכונת KASA קרובה</h2>
+    </div>
+    <div class="map-container fade-in">
+      <div id="map"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section section" id="contact">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-10);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="mail" style="width:16px;height:16px"></i>
+        צור קשר
+      </div>
+      <h2 class="section-title" style="text-align:center">נשמח לשמוע מכם</h2>
+    </div>
+    
+    <div class="contact-grid">
+      <form class="contact-form fade-in" onsubmit="handleContactForm(event)">
+        <div class="form-group">
+          <label for="name">שם מלא</label>
+          <input type="text" id="name" name="name" required placeholder="ישראל ישראלי">
+        </div>
+        <div class="form-group">
+          <label for="email">אימייל</label>
+          <input type="email" id="email" name="email" required placeholder="israel@example.com" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label for="phone">טלפון</label>
+          <input type="tel" id="phone" name="phone" placeholder="050-0000000" dir="ltr">
+        </div>
+        <div class="form-group">
+          <label for="message">הודעה</label>
+          <textarea id="message" name="message" required placeholder="ספרו לנו כיצד נוכל לעזור..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">
+          <i data-lucide="send"></i>
+          שליחת הודעה
+        </button>
+      </form>
+      
+      <div class="contact-info-cards fade-in">
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <i data-lucide="mail"></i>
+          </div>
+          <div>
+            <h4>אימייל</h4>
+            <p>info@kasa-recycle.co.il</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <i data-lucide="phone"></i>
+          </div>
+          <div>
+            <h4>טלפון</h4>
+            <p dir="ltr" style="text-align:right">03-1234567</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <i data-lucide="map-pin"></i>
+          </div>
+          <div>
+            <h4>כתובת</h4>
+            <p>תל אביב, ישראל</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">
+            <i data-lucide="clock"></i>
+          </div>
+          <div>
+            <h4>שעות פעילות</h4>
+            <p>א׳-ה׳ 09:00-18:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end main-content -->
+
+<!-- ========== SUBPAGES (SPA) ========== -->
+<section class="page-section" id="privacy-page">
+  <div class="page-content">
+    <button class="page-back" onclick="showMain()">
+      <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+      חזרה לדף הבית
+    </button>
+    <h2>מדיניות פרטיות</h2>
+    <p>עודכן לאחרונה: אפריל 2026</p>
+    <h3>איסוף מידע</h3>
+    <p>KASA אוספת מידע אישי שאתם מספקים לנו ישירות, כגון שם, כתובת אימייל ופרטי חשבון בנק לצורך העברת החזרים כספיים.</p>
+    <h3>שימוש במידע</h3>
+    <p>אנו משתמשים במידע שלכם כדי: לספק את השירותים שלנו, לעבד החזרים כספיים, לשפר את החוויה שלכם ולשלוח עדכונים רלוונטיים.</p>
+    <h3>אבטחת מידע</h3>
+    <p>אנו מיישמים אמצעי אבטחה מתקדמים להגנה על המידע האישי שלכם, כולל הצפנה, אימות דו-שלבי ובקרות גישה מחמירות.</p>
+    <h3>שיתוף מידע</h3>
+    <p>אנו לא מוכרים את המידע האישי שלכם. מידע עשוי להיות משותף רק עם שותפים עסקיים לצורך מתן השירות, ובהתאם לדרישות חוק.</p>
+    <h3>זכויותיכם</h3>
+    <p>בהתאם לחוק הגנת הפרטיות, יש לכם זכות לגשת למידע שלכם, לתקנו או למחוק אותו. פנו אלינו באימייל: privacy@kasa-recycle.co.il</p>
+  </div>
+</section>
+
+<section class="page-section" id="terms-page">
+  <div class="page-content">
+    <button class="page-back" onclick="showMain()">
+      <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+      חזרה לדף הבית
+    </button>
+    <h2>תנאי שימוש</h2>
+    <p>עודכן לאחרונה: אפריל 2026</p>
+    <h3>כללי</h3>
+    <p>ברוכים הבאים לאתר ולאפליקציה של KASA. השימוש בשירותינו כפוף לתנאים הבאים. בעצם השימוש, אתם מסכימים לתנאים אלה.</p>
+    <h3>השימוש בשירות</h3>
+    <p>השירות מיועד למשתמשים בגילאי 16 ומעלה. אתם מתחייבים לספק מידע מדויק ועדכני ולהשתמש בשירות בהתאם לחוק.</p>
+    <h3>ארנק דיגיטלי והחזרים</h3>
+    <p>ההחזרים הכספיים מחושבים בהתאם לחוק הפיקדון ולמחירון העדכני. KASA שומרת לעצמה את הזכות לעדכן את סכומי ההחזר.</p>
+    <h3>קניין רוחני</h3>
+    <p>כל הזכויות באתר, באפליקציה ובתכנים שמורות ל-KASA. אין להעתיק, לשכפל או להפיץ תכנים ללא אישור.</p>
+    <h3>הגבלת אחריות</h3>
+    <p>KASA פועלת במיטב יכולתה לספק שירות רציף ואמין, אך אינה אחראית לתקלות טכניות, השבתות זמניות או נזקים עקיפים.</p>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="color:white; margin-bottom: var(--space-2);">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" style="width:32px;height:32px">
+          <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M13 26 L13 14 L20 20 L13 26Z" fill="currentColor"/>
+          <path d="M20 20 C20 20, 26 14, 28 18 C30 22, 24 28, 20 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle cx="20" cy="12" r="2" fill="currentColor"/>
+        </svg>
+        KASA
+      </a>
+      <p>מיזם חדשני למחזור חכם. מחברים טכנולוגיה, נגישות ותמרוץ להפיכת ישראל לירוקה יותר.</p>
+    </div>
+    <div>
+      <h4>ניווט</h4>
+      <ul class="footer-links" role="list">
+        <li><a href="#about">אודות</a></li>
+        <li><a href="#how">איך זה עובד</a></li>
+        <li><a href="#features">האפליקציה</a></li>
+        <li><a href="#rvm">המכונה</a></li>
+        <li><a href="#download">הורדה</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>תמיכה</h4>
+      <ul class="footer-links" role="list">
+        <li><a href="#faq">שאלות נפוצות</a></li>
+        <li><a href="#contact">צור קשר</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('privacy-page')">מדיניות פרטיות</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('terms-page')">תנאי שימוש</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>הורדת האפליקציה</h4>
+      <ul class="footer-links" role="list">
+        <li><a href="./assets/kasa-app.apk" download>Android APK</a></li>
+        <li><a href="#contact">iOS (בקרוב)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 KASA. כל הזכויות שמורות.</span>
+    <div class="footer-social">
+      <a href="#" aria-label="פייסבוק" target="_blank" rel="noopener noreferrer"><i data-lucide="facebook"></i></a>
+      <a href="#" aria-label="אינסטגרם" target="_blank" rel="noopener noreferrer"><i data-lucide="instagram"></i></a>
+      <a href="#" aria-label="לינקדאין" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin"></i></a>
+      <a href="#" aria-label="טוויטר" target="_blank" rel="noopener noreferrer"><i data-lucide="twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== CHATBOT ========== -->
+<button class="chatbot-fab" id="chatbotFab" aria-label="פתח צ'אט עם הבוט של KASA">
+  <i data-lucide="message-circle"></i>
+</button>
+
+<div class="chatbot-panel" id="chatbotPanel" role="dialog" aria-label="צ'אט עם הבוט של KASA">
+  <div class="chatbot-header">
+    <div class="chatbot-avatar">
+      <i data-lucide="bot"></i>
+    </div>
+    <div class="chatbot-header-text">
+      <h3>KASA Bot</h3>
+      <p>אנחנו כאן לעזור</p>
+    </div>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">שלום! 👋 אני הבוט של KASA. איך אפשר לעזור?</div>
+  </div>
+  <div class="chat-quick-btns" id="quickBtns">
+    <button class="chat-quick-btn" onclick="sendQuickMsg('איך מתחילים?')">איך מתחילים?</button>
+    <button class="chat-quick-btn" onclick="sendQuickMsg('איפה יש מכונות?')">איפה יש מכונות?</button>
+    <button class="chat-quick-btn" onclick="sendQuickMsg('כמה מקבלים על בקבוק?')">כמה על בקבוק?</button>
+    <button class="chat-quick-btn" onclick="sendQuickMsg('איך מושכים כסף?')">איך מושכים כסף?</button>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chatInput" placeholder="כתבו הודעה..." aria-label="כתבו הודעה">
+    <button class="chatbot-send" onclick="sendChatMsg()" aria-label="שלח הודעה">
+      <i data-lucide="send"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ========== ACCESSIBILITY PANEL ========== -->
+<div class="a11y-overlay" id="a11yOverlay"></div>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="הגדרות נגישות">
+  <div class="a11y-panel-header">
+    <h3>הגדרות נגישות</h3>
+    <button class="a11y-close" onclick="toggleA11y()" aria-label="סגור">
+      <i data-lucide="x" style="width:20px;height:20px"></i>
+    </button>
+  </div>
+  <div class="a11y-options">
+    <div class="a11y-option">
+      <label><i data-lucide="type"></i> גודל גופן</label>
+      <div class="a11y-font-btns">
+        <button class="a11y-font-btn active" onclick="setFontSize(100)" aria-label="גופן רגיל">א</button>
+        <button class="a11y-font-btn" onclick="setFontSize(115)" aria-label="גופן בינוני">א</button>
+        <button class="a11y-font-btn" onclick="setFontSize(130)" aria-label="גופן גדול" style="font-size:var(--text-lg)">א</button>
+      </div>
+    </div>
+    <div class="a11y-option">
+      <label><i data-lucide="contrast"></i> ניגודיות גבוהה</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="highContrast" onchange="toggleBodyClass('a11y-high-contrast', this.checked)">
+        <span class="toggle-slider"></span>
+      </div>
+    </div>
+    <div class="a11y-option">
+      <label><i data-lucide="palette"></i> גווני אפור</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="grayscale" onchange="toggleBodyClass('a11y-grayscale', this.checked)">
+        <span class="toggle-slider"></span>
+      </div>
+    </div>
+    <div class="a11y-option">
+      <label><i data-lucide="link"></i> הדגשת קישורים</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="highlightLinks" onchange="toggleBodyClass('a11y-highlight-links', this.checked)">
+        <span class="toggle-slider"></span>
+      </div>
+    </div>
+    <div class="a11y-option">
+      <label><i data-lucide="mouse-pointer"></i> סמן גדול</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="largeCursor" onchange="toggleBodyClass('a11y-large-cursor', this.checked)">
+        <span class="toggle-slider"></span>
+      </div>
+    </div>
+    <div class="a11y-option">
+      <label><i data-lucide="book-open"></i> מדריך קריאה</label>
+      <div class="toggle-switch">
+        <input type="checkbox" id="readingGuide" onchange="toggleReadingGuide(this.checked)">
+        <span class="toggle-slider"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

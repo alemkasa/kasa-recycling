@@ -1,0 +1,328 @@
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  initThemeToggle();
+  initMobileNav();
+  initFAQ();
+  initChatbot();
+  initMap();
+  initCounters();
+  initScrollHeader();
+});
+
+// ========== THEME TOGGLE ==========
+function initThemeToggle() {
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const root = document.documentElement;
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', theme);
+  updateThemeIcon(toggle, theme);
+  
+  toggle && toggle.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', theme);
+    toggle.setAttribute('aria-label', theme === 'dark' ? 'מעבר למצב בהיר' : 'מעבר למצב כהה');
+    updateThemeIcon(toggle, theme);
+  });
+}
+
+function updateThemeIcon(btn, theme) {
+  if (!btn) return;
+  btn.innerHTML = theme === 'dark'
+    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+    : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+}
+
+// ========== SCROLL HEADER ==========
+function initScrollHeader() {
+  const header = document.querySelector('.header');
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 60) {
+      header.classList.add('header--scrolled');
+    } else {
+      header.classList.remove('header--scrolled');
+    }
+    lastY = y;
+  }, { passive: true });
+}
+
+// ========== MOBILE NAV ==========
+function initMobileNav() {
+  const burger = document.querySelector('.burger');
+  const nav = document.getElementById('mobileNav');
+  
+  burger && burger.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    burger.classList.toggle('active');
+    burger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+}
+
+function closeMobileNav() {
+  const burger = document.querySelector('.burger');
+  const nav = document.getElementById('mobileNav');
+  nav.classList.remove('open');
+  burger.classList.remove('active');
+  burger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+// ========== FAQ ==========
+function initFAQ() {
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      
+      // Close all
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      
+      // Open clicked if wasn't open
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
+// ========== CHATBOT ==========
+function initChatbot() {
+  const fab = document.getElementById('chatbotFab');
+  const panel = document.getElementById('chatbotPanel');
+  const input = document.getElementById('chatInput');
+  
+  fab.addEventListener('click', () => {
+    panel.classList.toggle('open');
+  });
+  
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendChatMsg();
+  });
+}
+
+const botResponses = {
+  'איך מתחילים?': 'קודם כל, הורידו את אפליקציית KASA. הירשמו עם מייל, Apple ID או Google. אחר כך, מצאו מכונת KASA קרובה במפה, סרקו את הבקבוק והכניסו אותו למכונה. ההחזר הכספי ייכנס לארנק הדיגיטלי שלכם!',
+  'איפה יש מכונות?': 'מכונות KASA ממוקמות ברחבי ישראל — בבנייני מגורים, קמפוסים, מרכזי קניות ומקומות עבודה. השתמשו במפה באפליקציה או באתר שלנו למציאת המכונה הקרובה.',
+  'כמה מקבלים על בקבוק?': 'ההחזר תלוי בסוג ובגודל הבקבוק, בהתאם לחוק הפיקדון. בממוצע, בקבוק PET קטן — 0.25₪, בקבוק גדול — 0.50₪. עקבו אחרי המבצעים באפליקציה לבונוסים!',
+  'כמה כסף מקבלים על כל בקבוק?': 'ההחזר תלוי בסוג ובגודל הבקבוק, בהתאם לחוק הפיקדון. בממוצע, בקבוק PET קטן — 0.25₪, בקבוק גדול — 0.50₪. עקבו אחרי המבצעים באפליקציה לבונוסים!',
+  'איך מושכים כסף?': 'בארנק הדיגיטלי באפליקציה, לחצו על "משיכה" ובחרו את השיטה: העברה בנקאית, תשלום בבתי עסק שותפים, או תרומה לעמותה. ההעברה מתבצעת תוך 1-3 ימי עסקים.'
+};
+
+function sendQuickMsg(text) {
+  addChatMsg(text, 'user');
+  document.getElementById('quickBtns').style.display = 'none';
+  setTimeout(() => {
+    const response = botResponses[text] || 'תודה על הפנייה! נציג שלנו יחזור אליכם בהקדם. בינתיים, בדקו את השאלות הנפוצות באתר.';
+    addChatMsg(response, 'bot');
+  }, 800);
+}
+
+function sendChatMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  
+  addChatMsg(text, 'user');
+  input.value = '';
+  document.getElementById('quickBtns').style.display = 'none';
+  
+  setTimeout(() => {
+    // Try to match
+    let response = null;
+    for (const [key, val] of Object.entries(botResponses)) {
+      if (text.includes(key) || key.includes(text)) {
+        response = val;
+        break;
+      }
+    }
+    
+    if (!response) {
+      if (text.includes('מחיר') || text.includes('עלות') || text.includes('כסף')) {
+        response = botResponses['כמה מקבלים על בקבוק?'];
+      } else if (text.includes('מכונ') || text.includes('איפה') || text.includes('מיקום')) {
+        response = botResponses['איפה יש מכונות?'];
+      } else if (text.includes('התחל') || text.includes('הרשמ') || text.includes('הורד')) {
+        response = botResponses['איך מתחילים?'];
+      } else if (text.includes('משיכ') || text.includes('בנק') || text.includes('העבר')) {
+        response = botResponses['איך מושכים כסף?'];
+      } else {
+        response = 'תודה על הפנייה! 😊 לא בטוח שהבנתי. נסו לשאול על: איך מתחילים, מיקומי מכונות, החזרים כספיים או משיכת כסף. לשאלות מורכבות, צרו קשר ב: info@kasa-recycle.co.il';
+      }
+    }
+    
+    addChatMsg(response, 'bot');
+  }, 1000);
+}
+
+function addChatMsg(text, sender) {
+  const container = document.getElementById('chatMessages');
+  const msg = document.createElement('div');
+  msg.className = `chat-msg ${sender}`;
+  msg.textContent = text;
+  container.appendChild(msg);
+  container.scrollTop = container.scrollHeight;
+}
+
+// ========== MAP ==========
+function initMap() {
+  const mapEl = document.getElementById('map');
+  if (!mapEl) return;
+  
+  try {
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [34.78, 32.08],
+      zoom: 11,
+      attributionControl: true
+    });
+    
+    map.addControl(new maplibregl.NavigationControl(), 'top-left');
+    
+    const locations = [
+      { lng: 34.7818, lat: 32.0853, name: 'KASA — דיזנגוף סנטר', desc: 'קומה -1, ליד הכניסה הראשית' },
+      { lng: 34.7926, lat: 32.0697, name: 'KASA — עזריאלי', desc: 'מגדל העגול, לובי' },
+      { lng: 34.7745, lat: 32.1041, name: 'KASA — אוניברסיטת תל אביב', desc: 'בניין שנקר, כניסה מערבית' },
+      { lng: 34.7695, lat: 32.0505, name: 'KASA — נמל יפו', desc: 'ליד הנגרייה' },
+      { lng: 34.8073, lat: 32.1150, name: 'KASA — רמת אביב מול', desc: 'קומת קרקע, כניסה צפונית' },
+      { lng: 34.7550, lat: 32.0560, name: 'KASA — שוק הפשפשים', desc: 'רחוב עולי ציון 42' },
+    ];
+    
+    locations.forEach(loc => {
+      const el = document.createElement('div');
+      el.style.cssText = 'width:36px;height:36px;background:#16803c;border-radius:50%;border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;';
+      el.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+      
+      new maplibregl.Marker({ element: el })
+        .setLngLat([loc.lng, loc.lat])
+        .setPopup(new maplibregl.Popup({ offset: 25, className: 'kasa-popup' })
+          .setHTML(`<div style="direction:rtl;text-align:right;padding:4px"><strong>${loc.name}</strong><br><small>${loc.desc}</small></div>`))
+        .addTo(map);
+    });
+  } catch(e) {
+    mapEl.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--color-text-muted);font-size:var(--text-sm);">המפה לא זמינה כרגע</div>';
+  }
+}
+
+// ========== COUNTER ANIMATION ==========
+function initCounters() {
+  const counters = document.querySelectorAll('[data-count]');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count'));
+        animateCounter(el, target);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.3 });
+  
+  counters.forEach(c => observer.observe(c));
+}
+
+function animateCounter(el, target) {
+  const duration = 1500;
+  const start = performance.now();
+  
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+    const current = Math.round(eased * target);
+    el.textContent = current.toLocaleString('he-IL');
+    
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      // Add + suffix for large numbers
+      if (target >= 1000) {
+        el.textContent = target.toLocaleString('he-IL') + '+';
+      }
+    }
+  }
+  
+  requestAnimationFrame(update);
+}
+
+// ========== ACCESSIBILITY ==========
+function toggleA11y() {
+  const panel = document.getElementById('a11yPanel');
+  const overlay = document.getElementById('a11yOverlay');
+  const isOpen = panel.classList.toggle('open');
+  overlay.classList.toggle('open', isOpen);
+}
+
+document.querySelector('[data-a11y-toggle]')?.addEventListener('click', toggleA11y);
+document.getElementById('a11yOverlay')?.addEventListener('click', toggleA11y);
+
+function toggleBodyClass(className, enabled) {
+  document.body.classList.toggle(className, enabled);
+}
+
+function setFontSize(percent) {
+  document.documentElement.style.fontSize = percent + '%';
+  document.querySelectorAll('.a11y-font-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', 
+      (percent === 100 && i === 0) || 
+      (percent === 115 && i === 1) || 
+      (percent === 130 && i === 2)
+    );
+  });
+}
+
+function toggleReadingGuide(enabled) {
+  document.body.classList.toggle('a11y-reading-guide', enabled);
+  if (enabled) {
+    document.addEventListener('mousemove', moveReadingLine);
+  } else {
+    document.removeEventListener('mousemove', moveReadingLine);
+  }
+}
+
+function moveReadingLine(e) {
+  const line = document.getElementById('readingLine');
+  if (line) {
+    line.style.top = (e.clientY - 20) + 'px';
+  }
+}
+
+// ========== SPA NAVIGATION ==========
+function showPage(pageId) {
+  document.getElementById('main-content').classList.add('hidden');
+  document.querySelector('.footer').style.display = 'none';
+  document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  lucide.createIcons();
+}
+
+function showMain() {
+  document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+  document.getElementById('main-content').classList.remove('hidden');
+  document.querySelector('.footer').style.display = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ========== CONTACT FORM ==========
+function handleContactForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  const origText = btn.innerHTML;
+  btn.innerHTML = '<span>ההודעה נשלחה בהצלחה! ✓</span>';
+  btn.style.background = 'var(--color-secondary)';
+  setTimeout(() => {
+    btn.innerHTML = origText;
+    btn.style.background = '';
+    e.target.reset();
+    lucide.createIcons();
+  }, 3000);
+}
