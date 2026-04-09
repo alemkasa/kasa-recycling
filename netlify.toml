@@ -1,0 +1,12 @@
+[build]
+  publish = "."
+  command = "echo 'Static site - no build needed'"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Redirect for SPA-like navigation
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
