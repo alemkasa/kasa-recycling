@@ -55,6 +55,7 @@
       <a href="#how">איך זה עובד</a>
       <a href="#features">האפליקציה</a>
       <a href="#rvm">המכונה</a>
+      <a href="#gallery">גלריה</a>
       <a href="#download">הורדה</a>
       <a href="#faq">שאלות נפוצות</a>
       <a href="#contact">צור קשר</a>
@@ -84,6 +85,7 @@
   <a href="#how" onclick="closeMobileNav()">איך זה עובד</a>
   <a href="#features" onclick="closeMobileNav()">האפליקציה</a>
   <a href="#rvm" onclick="closeMobileNav()">המכונה</a>
+  <a href="#gallery" onclick="closeMobileNav()">גלריה</a>
   <a href="#download" onclick="closeMobileNav()">הורדה</a>
   <a href="#faq" onclick="closeMobileNav()">שאלות נפוצות</a>
   <a href="#contact" onclick="closeMobileNav()">צור קשר</a>
@@ -200,7 +202,7 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-image-wrap fade-in">
-        <img src="https://www.recyclever.com/web/image/306837-6858946b/RECYCLEVER%20-%20RVM5%201000%20%281%29.jpg" alt="מכונת מחזור בקבוקים חכמה של KASA" loading="lazy" width="600" height="450">
+        <img src="assets/kasa-machine-render.jpeg" alt="מכונת מחזור בקבוקים חכמה של KASA - רנדר תלת מימדי" loading="lazy" width="600" height="450" style="object-fit:cover;border-radius:var(--radius-lg)">
       </div>
       <div class="fade-in">
         <div class="section-label">
@@ -386,7 +388,72 @@
         </div>
       </div>
       <div class="rvm-image-wrap fade-in">
-        <img src="https://wmmachinery.com/cdn/shop/products/RVMmachine-PlasticPETbottlerecyclingmachine_1445x.jpg?v=1645197834" alt="מכונת החזרת בקבוקים חכמה KASA RVM" loading="lazy" width="600" height="450">
+        <img src="assets/kasa-station-ux.jpeg" alt="תחנת מחזור KASA - תהליך שימוש ומסכי ממשק" loading="lazy" width="600" height="450" style="object-fit:cover;border-radius:var(--radius-lg)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / SLIDESHOW -->
+<section class="gallery-section section" id="gallery">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-10);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="images" style="width:16px;height:16px"></i>
+        גלריית המוצר
+      </div>
+      <h2 class="section-title">חוויית השימוש במכונת KASA</h2>
+      <p class="section-desc" style="margin-inline:auto;">
+        מהסריקה ועד הזיכוי &mdash; תהליך פשוט, מהיר ואינטואיטיבי
+      </p>
+    </div>
+    <div class="gallery-slideshow fade-in">
+      <div class="gallery-viewport">
+        <div class="gallery-track" id="galleryTrack">
+          <div class="gallery-slide" data-caption="מבט כללי על מכונת KASA משני זוויות">
+            <img src="assets/gallery/gallery-01-general-views.jpg" alt="מבט כללי על מכונת KASA" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="תחנת מחזור מלאה - זכוכית, מתכת ופלסטיק">
+            <img src="assets/gallery/gallery-02-station.jpg" alt="תחנת מחזור KASA מלאה" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="שלב 1: סריקת קוד QR או תעודת זהות להתחלה">
+            <img src="assets/gallery/gallery-03-ux-scan.jpg" alt="סריקת QR להתחלת מחזור" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="שלב 2: המתנה קצרה לאימות המשתמש">
+            <img src="assets/gallery/gallery-04-ux-wait.jpg" alt="המתנה לאימות" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="שלב 3: המכונה מוכנה - הכניסו את הבקבוק">
+            <img src="assets/gallery/gallery-05-ux-ready.jpg" alt="מוכן להכנסת בקבוק" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="שלב 4: הכנסת בקבוק וספירה אוטומטית">
+            <img src="assets/gallery/gallery-06-ux-insert.jpg" alt="הכנסת בקבוק וספירה" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="סוגי מכלים: זכוכית, פלסטיק ומתכת">
+            <img src="assets/gallery/gallery-07-ux-bottles.jpg" alt="סוגי בקבוקים מתקבלים" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="שלב 5: ספירה ומעקב בזמן אמת">
+            <img src="assets/gallery/gallery-08-ux-counting.jpg" alt="ספירה ומעקב" loading="lazy">
+          </div>
+          <div class="gallery-slide" data-caption="שלב 6: סיום - הזיכוי נשלח לארנק הדיגיטלי">
+            <img src="assets/gallery/gallery-09-ux-finish.jpg" alt="סיום והזיכוי" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="gallery-caption" id="galleryCaption">מבט כללי על מכונת KASA משני זוויות</div>
+      <div class="gallery-controls">
+        <button class="gallery-btn gallery-prev" id="galleryPrev" aria-label="הקודם">
+          <i data-lucide="chevron-right"></i>
+        </button>
+        <div class="gallery-dots" id="galleryDots"></div>
+        <button class="gallery-btn gallery-next" id="galleryNext" aria-label="הבא">
+          <i data-lucide="chevron-left"></i>
+        </button>
+      </div>
+      <div class="gallery-autoplay">
+        <button class="gallery-play-btn" id="galleryPlayBtn" aria-label="הפעל/עצור תצוגה אוטומטית">
+          <i data-lucide="pause" id="galleryPlayIcon"></i>
+          <span id="galleryPlayText">עצירה</span>
+        </button>
       </div>
     </div>
   </div>
@@ -650,6 +717,7 @@
         <li><a href="#how">איך זה עובד</a></li>
         <li><a href="#features">האפליקציה</a></li>
         <li><a href="#rvm">המכונה</a></li>
+        <li><a href="#gallery">גלריה</a></li>
         <li><a href="#download">הורדה</a></li>
       </ul>
     </div>

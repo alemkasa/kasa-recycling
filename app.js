@@ -312,6 +312,113 @@ function showMain() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// ========== GALLERY SLIDESHOW ==========
+(function initGallery() {
+  const track = document.getElementById('galleryTrack');
+  const caption = document.getElementById('galleryCaption');
+  const dotsContainer = document.getElementById('galleryDots');
+  const prevBtn = document.getElementById('galleryPrev');
+  const nextBtn = document.getElementById('galleryNext');
+  const playBtn = document.getElementById('galleryPlayBtn');
+  const playIcon = document.getElementById('galleryPlayIcon');
+  const playText = document.getElementById('galleryPlayText');
+  
+  if (!track) return;
+  
+  const slides = track.querySelectorAll('.gallery-slide');
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+  let autoplayInterval = null;
+  let isPlaying = true;
+  
+  // Create dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `\u05e9\u05e7\u05e3 ${i + 1}`);
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  
+  function goToSlide(index) {
+    currentIndex = index;
+    // RTL: we move in positive direction since layout is RTL
+    track.style.transform = `translateX(${currentIndex * 100}%)`;
+    caption.textContent = slides[currentIndex].dataset.caption || '';
+    dotsContainer.querySelectorAll('.gallery-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentIndex);
+    });
+  }
+  
+  function nextSlide() {
+    goToSlide((currentIndex + 1) % totalSlides);
+  }
+  
+  function prevSlide() {
+    goToSlide((currentIndex - 1 + totalSlides) % totalSlides);
+  }
+  
+  function startAutoplay() {
+    stopAutoplay();
+    autoplayInterval = setInterval(nextSlide, 4000);
+    isPlaying = true;
+    if (playIcon) playIcon.setAttribute('data-lucide', 'pause');
+    if (playText) playText.textContent = '\u05e2\u05e6\u05d9\u05e8\u05d4';
+    lucide.createIcons();
+  }
+  
+  function stopAutoplay() {
+    clearInterval(autoplayInterval);
+    autoplayInterval = null;
+    isPlaying = false;
+    if (playIcon) playIcon.setAttribute('data-lucide', 'play');
+    if (playText) playText.textContent = '\u05d4\u05e4\u05e2\u05dc\u05d4';
+    lucide.createIcons();
+  }
+  
+  // RTL: prev goes right (next slide), next goes left (prev slide)
+  if (prevBtn) prevBtn.addEventListener('click', () => { nextSlide(); if (isPlaying) startAutoplay(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { prevSlide(); if (isPlaying) startAutoplay(); });
+  if (playBtn) playBtn.addEventListener('click', () => isPlaying ? stopAutoplay() : startAutoplay());
+  
+  // Touch/swipe support
+  let touchStartX = 0;
+  let touchEndX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    // RTL: swipe left = prev, swipe right = next
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) prevSlide();
+      else nextSlide();
+      if (isPlaying) startAutoplay();
+    }
+  }, { passive: true });
+  
+  // Keyboard
+  document.addEventListener('keydown', (e) => {
+    const gallerySection = document.getElementById('gallery');
+    if (!gallerySection) return;
+    const rect = gallerySection.getBoundingClientRect();
+    const inView = rect.top < window.innerHeight && rect.bottom > 0;
+    if (!inView) return;
+    // RTL: ArrowRight = next slide, ArrowLeft = prev slide
+    if (e.key === 'ArrowRight') { nextSlide(); if (isPlaying) startAutoplay(); }
+    if (e.key === 'ArrowLeft') { prevSlide(); if (isPlaying) startAutoplay(); }
+  });
+  
+  // Start autoplay
+  startAutoplay();
+  
+  // Pause on hover
+  const slideshow = document.querySelector('.gallery-slideshow');
+  if (slideshow) {
+    slideshow.addEventListener('mouseenter', () => { if (isPlaying) { clearInterval(autoplayInterval); } });
+    slideshow.addEventListener('mouseleave', () => { if (isPlaying) startAutoplay(); });
+  }
+})();
+
 // ========== CONTACT FORM ==========
 function handleContactForm(e) {
   e.preventDefault();
