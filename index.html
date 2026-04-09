@@ -40,14 +40,7 @@
 <header class="header" role="banner">
   <div class="header-inner">
     <a href="#" class="logo" aria-label="KASA - דף הבית">
-      <!-- KASA Logo SVG -->
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2.5"/>
-        <path d="M13 26 L13 14 L20 20 L13 26Z" fill="currentColor"/>
-        <path d="M20 20 C20 20, 26 14, 28 18 C30 22, 24 28, 20 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <circle cx="20" cy="12" r="2" fill="currentColor"/>
-      </svg>
-      KASA
+      <img src="assets/kasa-logo.jpeg" alt="KASA Logo" class="logo-img">
     </a>
     
     <nav class="nav-desktop" aria-label="ניווט ראשי">
@@ -58,6 +51,7 @@
       <a href="#gallery">גלריה</a>
       <a href="#download">הורדה</a>
       <a href="#faq">שאלות נפוצות</a>
+      <a href="#didyouknow">הידעת?</a>
       <a href="#contact">צור קשר</a>
     </nav>
     
@@ -88,6 +82,7 @@
   <a href="#gallery" onclick="closeMobileNav()">גלריה</a>
   <a href="#download" onclick="closeMobileNav()">הורדה</a>
   <a href="#faq" onclick="closeMobileNav()">שאלות נפוצות</a>
+  <a href="#didyouknow" onclick="closeMobileNav()">הידעת?</a>
   <a href="#contact" onclick="closeMobileNav()">צור קשר</a>
   <a href="#map-section" onclick="closeMobileNav()">מפת מכונות</a>
 </nav>
@@ -96,81 +91,40 @@
 <div id="main-content">
 
 <!-- HERO -->
-<section class="hero" id="main" role="main">
-  <div class="hero-bg-shapes" aria-hidden="true">
-    <div class="circle circle-1"></div>
-    <div class="circle circle-2"></div>
-    <div class="circle circle-3"></div>
+<section class="hero hero-with-bg" id="main" role="main">
+  <div class="hero-bg-image" aria-hidden="true">
+    <img src="assets/hero-bg.jpg" alt="" loading="eager">
+    <div class="hero-bg-overlay"></div>
   </div>
   
-  <div class="hero-content">
-    <div class="hero-text">
-      <div class="hero-badge">
-        <i data-lucide="leaf" style="width:14px;height:14px"></i>
-        מיזם טכנולוגיה ירוקה 2026
-      </div>
-      <h1>מחזרים. מרוויחים.<br><span>עם KASA.</span></h1>
-      <p class="hero-desc">
-        מיזם חדשני למחזור בקבוקים באמצעות מכונות החזרה חכמות (RVM) שמקנות החזר כספי ישירות לארנק דיגיטלי. חוויה נוחה, משתלמת ומשמעותית לסביבה.
+  <div class="hero-content hero-content-centered">
+    <div class="hero-text hero-text-full">
+      <h1 class="hero-title-new">ממחזרים. מרוויחים.<br><span class="hero-brand">KASA</span></h1>
+      <p class="hero-desc hero-desc-light">
+        מיזם חדשני למחזור בקבוקים באמצעות מכונות החזרה חכמות (RVM) שמקנות החזר כספי ישירות לארנק הדיגיטלי שלכם.
       </p>
       <div class="hero-ctas">
         <a href="#download" class="btn btn-primary">
           <i data-lucide="download"></i>
           הורדת האפליקציה
         </a>
-        <a href="#how" class="btn btn-outline">
+        <a href="#how" class="btn btn-outline btn-outline-light">
           <i data-lucide="play-circle"></i>
           איך זה עובד?
         </a>
       </div>
     </div>
-    
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-phone">
-        <div class="hero-phone-notch"></div>
-        <div class="hero-phone-screen">
-          <p class="phone-greeting">שלום, ישראל 👋</p>
-          <p class="phone-balance-label">היתרה שלך</p>
-          <p class="phone-balance">₪ 127.50</p>
-          <div class="phone-stats">
-            <div class="phone-stat">
-              <div class="phone-stat-num">248</div>
-              <div class="phone-stat-label">בקבוקים</div>
-            </div>
-            <div class="phone-stat">
-              <div class="phone-stat-num">12.4</div>
-              <div class="phone-stat-label">ק"ג CO₂ נחסך</div>
-            </div>
-          </div>
-          <div class="phone-action-grid">
-            <div class="phone-action">
-              <i data-lucide="scan-barcode"></i>
-              סריקה
-            </div>
-            <div class="phone-action">
-              <i data-lucide="wallet"></i>
-              ארנק
-            </div>
-            <div class="phone-action">
-              <i data-lucide="map-pin"></i>
-              מכונות
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="hero-float hero-float-1 float-green">
-        <i data-lucide="recycle"></i>
-        <span>+5 בקבוקים היום</span>
-      </div>
-      <div class="hero-float hero-float-2 float-teal">
-        <i data-lucide="wallet"></i>
-        <span>₪2.50 התקבלו</span>
-      </div>
-      <div class="hero-float hero-float-3 float-amber">
-        <i data-lucide="trophy"></i>
-        <span>דירוג #12 בשכונה</span>
-      </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-section" id="video">
+  <div class="container">
+    <div class="video-wrapper fade-in">
+      <video controls playsinline preload="metadata" poster="assets/hero-bg.jpg">
+        <source src="assets/kasa-video.mp4" type="video/mp4">
+        הדפדפן שלך אינו תומך בניגון סרטונים.
+      </video>
     </div>
   </div>
 </section>
@@ -553,6 +507,81 @@
           <p>ההחזר הכספי משתנה בהתאם לסוג וגודל הבקבוק, בהתאם לחוק הפיקדון. בנוסף, לעיתים קרובות יש מבצעים ובונוסים מיוחדים שמגדילים את ההחזר.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- DID YOU KNOW - הידעת? -->
+<section class="didyouknow-section section" id="didyouknow">
+  <div class="container">
+    <div style="text-align:center; margin-bottom: var(--space-10);">
+      <div class="section-label" style="justify-content:center">
+        <i data-lucide="lightbulb" style="width:16px;height:16px"></i>
+        עובדות וחוקים
+      </div>
+      <h2 class="section-title">הידעת?</h2>
+      <p class="section-desc" style="margin-inline:auto;">
+        עובדות מרתקות על מחזור וחוק הפיקדון בישראל — מתעדכן כל הזמן
+      </p>
+    </div>
+    <div class="dyk-grid fade-in">
+
+      <div class="dyk-card dyk-highlight">
+        <div class="dyk-icon"><i data-lucide="scale"></i></div>
+        <h3>חוק הפיקדון</h3>
+        <p>כל אדם רשאי להחזיר <strong>עד 50 בקבוקים ביום</strong> לכל בית עסק שמוכר משקאות. בית העסק מחויב לקבל את המכלים ולהחזיר את דמי הפיקדון.</p>
+        <span class="dyk-source">מקור: <a href="https://www.consumers.org.il/category/deposit-law-general" target="_blank" rel="noopener">המועצה הישראלית לצרכנות</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="coins"></i></div>
+        <h3>דמי פיקדון</h3>
+        <p>הפיקדון המינימלי על בקבוק הוא <strong>30 אגורות</strong>, אך היצרנים רשאים להגדיל את הסכום. למשל, פיקדון על בקבוק בירה עומד על <strong>₪1.20</strong>.</p>
+        <span class="dyk-source">מקור: <a href="https://www.kolzchut.org.il/he/%D7%9E%D7%99%D7%97%D7%96%D7%95%D7%A8_%D7%91%D7%A7%D7%91%D7%95%D7%A7%D7%99%D7%9D" target="_blank" rel="noopener">כל-זכות</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="bar-chart-3"></i></div>
+        <h3>2.35 מיליארד מכלים בשנה</h3>
+        <p>בשנת 2023 נמכרו בישראל <strong>2.35 מיליארד</strong> מכלי משקה החייבים בפיקדון: 50% פלסטיק PET, 21% זכוכית, והיתר אלומיניום.</p>
+        <span class="dyk-source">מקור: <a href="http://infospot.co.il/n/The_Deposit_Law2" target="_blank" rel="noopener">המשרד להגנת הסביבה, Infospot</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="timer"></i></div>
+        <h3>450 שנה להתפרק</h3>
+        <p>לבקבוק פלסטיק לוקח <strong>עד 450 שנה</strong> להתפרק בטבע. זה אומר שבקבוק שנזרק היום לים — עדיין יימצא שם בשנת 2476.</p>
+        <span class="dyk-source">מקור: <a href="https://www.greenpeace.org/israel/" target="_blank" rel="noopener">Greenpeace ישראל</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="zap"></i></div>
+        <h3>חיסכון של 70% אנרגיה</h3>
+        <p>מיחזור בקבוק פלסטיק אחד חוסך <strong>עד 70%</strong> מהאנרגיה הנדרשת לייצור בקבוק חדש. 10 בקבוקים ממוחזרים מספיקים להפעיל מחשב נייד למעלה מ-25 שעות.</p>
+        <span class="dyk-source">מקור: <a href="https://www.dubaiwaste.com/why-recycling-plastic-saves-energy/" target="_blank" rel="noopener">Dubai Waste / BPF</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="target"></i></div>
+        <h3>יעד 90% עד 2029</h3>
+        <p>תיקון חוק הפיקדון שואף להעלות את יעד האיסוף ל-<strong>90%</strong> מכלל המכלים שנמכרים בישראל עד שנת 2029, בדומה לאיחוד האירופי.</p>
+        <span class="dyk-source">מקור: <a href="http://infospot.co.il/n/The_Deposit_Law2" target="_blank" rel="noopener">Infospot / המשרד להגנ"ס</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="ban"></i></div>
+        <h3>סירוב = קנס</h3>
+        <p>בית עסק שמסרב לקבל בקבוקים חשוף לפיצוי של עד <strong>₪1,800</strong> לכל סירוב — גם אם מדובר במספר סירובים לאותו צרכן באותו יום.</p>
+        <span class="dyk-source">מקור: <a href="https://www.consumers.org.il/category/deposit-law-general" target="_blank" rel="noopener">המועצה הישראלית לצרכנות</a></span>
+      </div>
+
+      <div class="dyk-card">
+        <div class="dyk-icon"><i data-lucide="globe-2"></i></div>
+        <h3>2 מיליון מכלים ביום</h3>
+        <p>תאגיד אל"ה אוספת כ-<strong>2 מיליון מכלי משקה ביום</strong> בישראל — אבל רק 69% מהם אכן מוחזרים. השאר מוטמנים או נזרקים לסביבה.</p>
+        <span class="dyk-source">מקור: <a href="http://infospot.co.il/n/The_Deposit_Law2" target="_blank" rel="noopener">Infospot</a></span>
+      </div>
+
     </div>
   </div>
 </section>
