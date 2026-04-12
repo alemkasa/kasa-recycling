@@ -149,6 +149,47 @@ body {
   text-align: right;
 }
 
+/* ========== LTR (English) ========== */
+body.lang-en {
+  direction: ltr;
+  text-align: left;
+}
+body.lang-en .nav-links {
+  flex-direction: row-reverse;
+}
+body.lang-en .hero-ctas {
+  flex-direction: row-reverse;
+}
+body.lang-en .footer-grid {
+  direction: ltr;
+  text-align: left;
+}
+body.lang-en .contact-info-list {
+  text-align: left;
+}
+body.lang-en .dyk-card {
+  text-align: left;
+}
+body.lang-en .faq-q {
+  text-align: left;
+  flex-direction: row;
+}
+body.lang-en .faq-q .faq-icon {
+  order: 1;
+  margin-left: 0;
+  margin-right: auto;
+}
+body.lang-en .investor-stat-card,
+body.lang-en .investor-why-card,
+body.lang-en .blog-card {
+  text-align: left;
+}
+body.lang-en .section-label,
+body.lang-en .section-title,
+body.lang-en .section-desc {
+  text-align: center;
+}
+
 a {
   color: var(--color-primary);
   text-decoration: none;

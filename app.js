@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initScrollHeader();
   initPWA();
+  initI18n();
 });
 
 // ========== PWA ==========
@@ -177,7 +178,12 @@ function sendQuickMsg(text) {
   addChatMsg(text, 'user');
   document.getElementById('quickBtns').style.display = 'none';
   setTimeout(() => {
-    const response = botResponses[text] || 'תודה על הפנייה! נציג שלנו יחזור אליכם בהקדם. בינתיים, בדקו את השאלות הנפוצות באתר.';
+    let response;
+    if (currentLang === 'en' && typeof botResponsesEn !== 'undefined') {
+      response = botResponsesEn[text] || 'Thanks for reaching out! A representative will get back to you soon. In the meantime, check the FAQ section.';
+    } else {
+      response = botResponses[text] || 'תודה על הפנייה! נציג שלנו יחזור אליכם בהקדם. בינתיים, בדקו את השאלות הנפוצות באתר.';
+    }
     addChatMsg(response, 'bot');
   }, 800);
 }
@@ -202,16 +208,32 @@ function sendChatMsg() {
     }
     
     if (!response) {
-      if (text.includes('מחיר') || text.includes('עלות') || text.includes('כסף')) {
-        response = botResponses['כמה מקבלים על בקבוק?'];
-      } else if (text.includes('מכונ') || text.includes('איפה') || text.includes('מיקום')) {
-        response = botResponses['איפה יש מכונות?'];
-      } else if (text.includes('התחל') || text.includes('הרשמ') || text.includes('הורד')) {
-        response = botResponses['איך מתחילים?'];
-      } else if (text.includes('משיכ') || text.includes('בנק') || text.includes('העבר')) {
-        response = botResponses['איך מושכים כסף?'];
+      if (currentLang === 'en' && typeof botResponsesEn !== 'undefined') {
+        // English keyword matching
+        const lc = text.toLowerCase();
+        if (lc.includes('price') || lc.includes('cost') || lc.includes('money') || lc.includes('much')) {
+          response = botResponsesEn['How much per bottle?'];
+        } else if (lc.includes('machine') || lc.includes('where') || lc.includes('location') || lc.includes('find')) {
+          response = botResponsesEn['Where are machines?'];
+        } else if (lc.includes('start') || lc.includes('sign') || lc.includes('download') || lc.includes('begin')) {
+          response = botResponsesEn['How do I start?'];
+        } else if (lc.includes('withdraw') || lc.includes('bank') || lc.includes('transfer') || lc.includes('cash')) {
+          response = botResponsesEn['How to withdraw?'];
+        } else {
+          response = 'Thanks for reaching out! 😊 I\'m not sure I understood. Try asking about: how to get started, machine locations, refund amounts, or withdrawals. For complex queries, contact us at: info@kasa-recycle.co.il';
+        }
       } else {
-        response = 'תודה על הפנייה! 😊 לא בטוח שהבנתי. נסו לשאול על: איך מתחילים, מיקומי מכונות, החזרים כספיים או משיכת כסף. לשאלות מורכבות, צרו קשר ב: info@kasa-recycle.co.il';
+        if (text.includes('מחיר') || text.includes('עלות') || text.includes('כסף')) {
+          response = botResponses['כמה מקבלים על בקבוק?'];
+        } else if (text.includes('מכונ') || text.includes('איפה') || text.includes('מיקום')) {
+          response = botResponses['איפה יש מכונות?'];
+        } else if (text.includes('התחל') || text.includes('הרשמ') || text.includes('הורד')) {
+          response = botResponses['איך מתחילים?'];
+        } else if (text.includes('משיכ') || text.includes('בנק') || text.includes('העבר')) {
+          response = botResponses['איך מושכים כסף?'];
+        } else {
+          response = 'תודה על הפנייה! 😊 לא בטוח שהבנתי. נסו לשאול על: איך מתחילים, מיקומי מכונות, החזרים כספיים או משיכת כסף. לשאלות מורכבות, צרו קשר ב: info@kasa-recycle.co.il';
+        }
       }
     }
     
@@ -476,6 +498,133 @@ function showMain() {
     slideshow.addEventListener('mouseleave', () => { if (isPlaying) startAutoplay(); });
   }
 })();
+
+// ========== i18n LANGUAGE SWITCHER ==========
+let currentLang = 'he';
+
+function initI18n() {
+  const saved = localStorage.getItem('kasa-lang');
+  currentLang = saved || 'he';
+  if (currentLang !== 'he') {
+    setLanguage(currentLang);
+  }
+  // Language toggle button
+  const btn = document.getElementById('langToggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const newLang = currentLang === 'he' ? 'en' : 'he';
+      setLanguage(newLang);
+    });
+  }
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  if (!t) return;
+
+  // Update all data-i18n (textContent)
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  // Update all data-i18n-html (innerHTML)
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+
+  // Update all data-i18n-placeholder
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+  });
+
+  // Update all data-i18n-aria (aria-label)
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+  });
+
+  // Update gallery slide captions data attributes
+  document.querySelectorAll('[data-i18n-caption]').forEach(el => {
+    const key = el.getAttribute('data-i18n-caption');
+    if (t[key] !== undefined) el.setAttribute('data-caption', t[key]);
+  });
+
+  // Update current gallery caption display
+  const captionEl = document.getElementById('galleryCaption');
+  if (captionEl) {
+    const activeSlide = document.querySelector('.gallery-slide');
+    if (activeSlide) {
+      // Get current slide index from track transform
+      const track = document.getElementById('galleryTrack');
+      const slides = track ? track.querySelectorAll('.gallery-slide') : [];
+      let idx = 0;
+      if (track) {
+        const transform = track.style.transform;
+        const match = transform.match(/translateX\(([\d.]+)%\)/);
+        if (match) idx = Math.round(parseFloat(match[1]) / 100);
+      }
+      if (slides[idx]) {
+        captionEl.textContent = slides[idx].getAttribute('data-caption') || '';
+      }
+    }
+  }
+
+  // Update page title
+  if (t['page-title']) document.title = t['page-title'];
+
+  // Set dir and lang on html
+  const root = document.documentElement;
+  root.setAttribute('lang', lang);
+  root.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+
+  // Toggle lang-en class on body
+  document.body.classList.toggle('lang-en', lang === 'en');
+
+  // Update blog arrow icon direction
+  document.querySelectorAll('.blog-arrow-icon').forEach(icon => {
+    icon.setAttribute('data-lucide', lang === 'en' ? 'arrow-right' : 'arrow-left');
+  });
+
+  // Update gallery nav arrows for LTR/RTL
+  const galleryPrevIcon = document.querySelector('#galleryPrev i');
+  const galleryNextIcon = document.querySelector('#galleryNext i');
+  if (galleryPrevIcon) galleryPrevIcon.setAttribute('data-lucide', lang === 'en' ? 'chevron-left' : 'chevron-right');
+  if (galleryNextIcon) galleryNextIcon.setAttribute('data-lucide', lang === 'en' ? 'chevron-right' : 'chevron-left');
+
+  // Re-bind chatbot quick buttons with new language
+  rebindQuickBtns(lang);
+
+  // Re-create Lucide icons to pick up data-lucide changes
+  lucide.createIcons();
+
+  // Save preference
+  localStorage.setItem('kasa-lang', lang);
+}
+
+function rebindQuickBtns(lang) {
+  const quickBtns = document.querySelectorAll('.chat-quick-btn');
+  const t = translations[lang];
+  const quickKeyMap = {
+    quick1: { he: 'איך מתחילים?', en: 'How do I start?' },
+    quick2: { he: 'איפה יש מכונות?', en: 'Where are machines?' },
+    quick3: { he: 'כמה מקבלים על בקבוק?', en: 'How much per bottle?' },
+    quick4: { he: 'איך מושכים כסף?', en: 'How to withdraw?' },
+  };
+  quickBtns.forEach(btn => {
+    const key = btn.getAttribute('data-quick-key');
+    if (key && quickKeyMap[key]) {
+      const msg = quickKeyMap[key][lang];
+      // Clone to remove old event listeners
+      const newBtn = btn.cloneNode(true);
+      newBtn.addEventListener('click', () => sendQuickMsg(msg));
+      btn.parentNode.replaceChild(newBtn, btn);
+    }
+  });
+}
 
 // ========== CONTACT FORM ==========
 function handleContactForm(e) {
